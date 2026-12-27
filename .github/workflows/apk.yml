@@ -13,7 +13,11 @@ jobs:
         with:
           gradle-version: "8.9"
       - run: unzip -o '*.zip'
-      - run: cd JarvisBrowser && gradle assembleDebug
+      - run: |
+          cd JarvisBrowser
+          echo 'org.gradle.jvmargs=-Xmx4g' >> gradle.properties
+          echo 'android { lint { checkReleaseBuilds = false } }' >> app/build.gradle.kts
+          gradle assembleDebug
       - uses: actions/upload-artifact@v7
         with:
           name: jarvis-apk
